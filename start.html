@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#173d38">
+  <title>淑芬小游戏 · 数学分析原理与应用</title>
+  <link rel="icon" href="icons/stars/star_yellow_64.png">
+  <link rel="stylesheet" href="lib/katex/katex.min.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button id="menu-button" class="icon-button mobile-only" type="button" aria-label="打开章节导航" aria-expanded="false">☰</button>
+        <button class="brand" type="button" data-route="home" aria-label="返回游戏首页">
+          <img src="icons/stars/star_yellow_48.png" alt="">
+          <span><b>淑芬小游戏</b><small>数学分析 · 原理与应用</small></span>
+        </button>
+      </div>
+      <nav class="top-actions" aria-label="游戏导航">
+        <button class="nav-button" type="button" data-route="home"><span aria-hidden="true">⌂</span> 首页</button>
+        <button class="nav-button" type="button" data-route="toc"><span aria-hidden="true">▤</span> 翻阅目录</button>
+        <button id="undo-button" class="nav-button undo-button" type="button" disabled><span aria-hidden="true">↶</span> 撤回一步</button>
+        <button id="history-button" class="nav-button" type="button"><span aria-hidden="true">♧</span> 访问轨迹 <span id="history-count" class="count-badge">1</span></button>
+      </nav>
+    </header>
+
+    <div id="sidebar-scrim" class="sidebar-scrim" aria-hidden="true"></div>
+    <aside id="sidebar" class="sidebar" aria-label="章节导航">
+      <div class="sidebar-heading">
+        <span id="sidebar-chapter-no" class="eyebrow">CHAPTER 01</span>
+        <h2 id="sidebar-chapter-title">实数与数列的极限</h2>
+        <p id="sidebar-chapter-desc">从确界出发，沿原理与证明技巧一路走到 Stolz 定理。</p>
+      </div>
+      <button id="sidebar-chapter-button" class="side-feature" type="button" data-route="chapter" data-id="ch1">
+        <span class="side-feature-icon">§</span>
+        <span><b id="sidebar-map-title">第一章学习地图</b><small id="sidebar-map-detail">10 个知识板块 · 连续阅读</small></span>
+        <span aria-hidden="true">›</span>
+      </button>
+      <div id="section-nav" class="section-nav"></div>
+      <div class="sidebar-tools">
+        <button type="button" data-route="tech-index"><span aria-hidden="true">✦</span> 证明技巧图鉴</button>
+        <button type="button" data-route="stars"><img src="icons/stars/star_yellow_32.png" alt=""> 星标好题集</button>
+      </div>
+      <p class="offline-note"><span></span> 全部内容离线可用 · 关闭后轨迹自动清空</p>
+    </aside>
+
+    <main id="main" class="main-content" tabindex="-1">
+      <div id="view" class="view" aria-live="polite"></div>
+      <footer class="app-footer">
+        <span>淑芬小游戏 · 第一至六章</span>
+        <span>原理是骨架，技巧是桥梁，应用是落脚点。</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="history-dialog" class="paper-dialog history-dialog" aria-labelledby="history-title">
+    <div class="dialog-heading">
+      <div><span class="eyebrow">READING TRAIL</span><h2 id="history-title">本次访问轨迹</h2></div>
+      <button class="icon-button dialog-close" type="button" data-close="history-dialog" aria-label="关闭访问轨迹">×</button>
+    </div>
+    <p class="dialog-intro">“撤回一步”会按相反顺序恢复前序页面。轨迹只保存在当前页面内存中，退出或刷新即清空。</p>
+    <ol id="history-list" class="history-list"></ol>
+    <div class="dialog-actions">
+      <button id="history-undo-button" class="button secondary" type="button">↶ 撤回一步</button>
+      <button class="button ghost" type="button" data-close="history-dialog">继续阅读</button>
+    </div>
+  </dialog>
+
+  <dialog id="source-dialog" class="paper-dialog source-dialog" aria-labelledby="source-title">
+    <div class="dialog-heading source-heading">
+      <div><span class="eyebrow">SOURCE CHECK</span><h2 id="source-title">教材原页核对</h2><p id="source-caption"></p></div>
+      <button class="icon-button dialog-close" type="button" data-close="source-dialog" aria-label="关闭教材原页">×</button>
+    </div>
+    <div class="source-toolbar" aria-label="原页工具">
+      <button id="source-prev" class="button small secondary" type="button">← 上一原页</button>
+      <span id="source-page-number" class="source-page-number"></span>
+      <button id="source-next" class="button small secondary" type="button">下一原页 →</button>
+      <span class="toolbar-divider"></span>
+      <button id="source-zoom-out" class="icon-button" type="button" aria-label="缩小原页">−</button>
+      <span id="source-zoom-label">100%</span>
+      <button id="source-zoom-in" class="icon-button" type="button" aria-label="放大原页">＋</button>
+    </div>
+    <div id="source-stage" class="source-stage">
+      <img id="source-image" src="" alt="教材原页扫描图">
+      <p id="source-error" class="source-error" hidden>这张原页暂未收入 Demo，请根据页面出处核对原 PDF。</p>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="lib/katex/katex.min.js"></script>
+  <script src="js/schema.js"></script>
+  <script src="data/meta.js"></script>
+  <script src="data/tech.js"></script>
+  <script src="data/1.1.js"></script>
+  <script src="data/1.2.js"></script>
+  <script src="data/1.3.js"></script>
+  <script src="data/1.4.js"></script>
+  <script src="data/1.5.js"></script>
+  <script src="data/1.6.js"></script>
+  <script src="data/1.7.js"></script>
+  <script src="data/1.8.js"></script>
+  <script src="data/1.9.js"></script>
+  <script src="data/supplement.js"></script>
+  <script src="data/workbook1_overrides.js"></script>
+  <script src="data/tech23.js"></script>
+  <script src="data/2.js"></script>
+  <script src="data/3.js"></script>
+  <script src="data/supplement2.js"></script>
+  <script src="data/supplement3.js"></script>
+  <script src="data/crosslinks23.js"></script>
+  <script src="data/tech456.js"></script>
+  <script src="data/4.js"></script>
+  <script src="data/5.js"></script>
+  <script src="data/6.js"></script>
+  <script src="data/supplement4.js"></script>
+  <script src="data/supplement5.js"></script>
+  <script src="data/supplement6.js"></script>
+  <script src="data/crosslinks456.js"></script>
+  <script src="data/title_cleanup.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

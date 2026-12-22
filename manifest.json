@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "淑芬小游戏 · 数学分析原理与应用",
+  "short_name": "淑芬小游戏",
+  "version": "3.0.0",
+  "description": "以「原理（定义/定理）+ 应用（习题）」为骨架的数学分析互动学习游戏：定义与定理的严谨表述、证明、思路与可复用技巧，配以例题习题与星标。",
+  "icons": {
+    "48": "icons/stars/star_yellow_48.png",
+    "128": "icons/stars/star_yellow_128.png"
+  },
+  "action": {
+    "default_title": "淑芬小游戏 · 点击开始"
+  },
+  "background": {
+    "service_worker": "js/background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
